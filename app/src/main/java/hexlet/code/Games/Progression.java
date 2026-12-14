@@ -40,9 +40,8 @@ public class Progression {
             var hudeNumber = progressionArray[hideNumberIndex];
             progressionArray[hideNumberIndex] = "..";
             String questionProgression = String.join(" ", progressionArray);
-            question = "Question: " + questionProgression;
             // заполнение массива элементами вида [вопрос, правильный ответ]
-            rounds[i][0] = question;
+            rounds[i][0] = questionProgression;
             rounds[i][1] = String.valueOf(hudeNumber);
         }
         return rounds;

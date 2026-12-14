@@ -22,26 +22,31 @@ public class Prime {
 
         for (var i = 0; i < count; i++) {
             number = (int) (Math.random() * 100) + 1;
-            question = "Question: " + String.valueOf(number);
-            if (number == 2) {
-                answer = "yes";
-            } else if (number < 2) {
-                answer = "no";
-            } else {
-                for (var j = 2; j <= Math.sqrt(number); j++) {
-                    if (number % j == 0) {
-                        answer = "no";
-                        // если нашли делитель - уходим
-                        break;
-                    } else {
-                        answer = "yes";
-                    }
-                }
-            }
+            question = String.valueOf(number);
             // заполнение массива элементами вида [вопрос, правильный ответ]
             rounds[i][0] = question;
-            rounds[i][1] = answer;
+            rounds[i][1] = calculation(number);
         }
         return rounds;
+    }
+
+    public static String calculation(int number) {
+        var answer = "";
+        if (number == 2) {
+            answer = "yes";
+        } else if (number < 2) {
+            answer = "no";
+        } else {
+            for (var j = 2; j <= Math.sqrt(number); j++) {
+                if (number % j == 0) {
+                    answer = "no";
+                    // если нашли делитель - уходим
+                    break;
+                } else {
+                    answer = "yes";
+                }
+            }
+        }
+        return answer;
     }
 }

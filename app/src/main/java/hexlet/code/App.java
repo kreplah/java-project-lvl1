@@ -40,7 +40,7 @@ Your choice: """);
             case "0":
                 return;
             default:
-                return;
+                throw new RuntimeException("Unknown user choice" + choice);
         }
     }
 }

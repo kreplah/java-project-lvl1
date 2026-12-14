@@ -24,21 +24,27 @@ public class NOD {
         for (var i = 0; i < count; i++) {
             number1 = (int) (Math.random() * 100) + 1;
             number2 = (int) (Math.random() * 100) + 1;
-            question = "Question: " + String.valueOf(number1) + " " + String.valueOf(number2);
+            question = String.valueOf(number1) + " " + String.valueOf(number2);
             // нахождение НОД
-            if (number1 != 0 && number2 != 0) {
-                while (number2 != 0) {
-                    var result = number1 % number2;
-                    number1 = number2;
-                    number2 = result;
-                }
-                answer = String.valueOf(number1);
-            } else if (number1 == 0) {
-                answer = String.valueOf(number2);
-            }
+
             rounds[i][0] = question;
-            rounds[i][1] = answer;
+            rounds[i][1] = calculation(number1, number2);
         }
         return rounds;
+    }
+
+    public static String calculation(int number1, int number2) {
+        var answer = "";
+        if (number1 != 0 && number2 != 0) {
+            while (number2 != 0) {
+                var result = number1 % number2;
+                number1 = number2;
+                number2 = result;
+            }
+            answer = String.valueOf(number1);
+        } else if (number1 == 0) {
+            answer = String.valueOf(number2);
+        }
+        return answer;
     }
 }

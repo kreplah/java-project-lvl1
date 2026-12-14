@@ -4,6 +4,11 @@ import hexlet.code.Engine;
 
 public class Parity {
 
+    public static void start() {
+        var rules = "Answer 'yes' if the number is even, otherwise answer 'no'.";
+        Engine.run(rules, Parity.generateRoundData());
+    }
+
     public static String[][] generateRoundData() {
         // рандомное число
         var number = 0;
@@ -17,7 +22,7 @@ public class Parity {
 
         for (var i = 0; i < count; i++) {
             number = (int) (Math.random() * 100) + 1;
-            question = "Question: " + String.valueOf(number);
+            question = String.valueOf(number);
             if (number % 2 == 0) {
                 answer = "yes";
             } else {
@@ -28,10 +33,5 @@ public class Parity {
             rounds[i][1] = answer;
         }
         return rounds;
-    }
-
-    public static void start() {
-        var rules = "Answer 'yes' if the number is even, otherwise answer 'no'.";
-        Engine.run(rules, Parity.generateRoundData());
     }
 }

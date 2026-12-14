@@ -21,30 +21,31 @@ public class Calc {
         String question = "";
         String[][] rounds = new String[count][round];
         String[] operations = {"+", "-", "*"};
+        // выбираем индекс из массива операций
+        var randomOperation = (int) (Math.random() * operations.length);
+        // определяем по индексу операцию
+        var stringOperator = operations[randomOperation];
 
         for (var i = 0; i < count; i++) {
             number1 = (int) (Math.random() * 100) + 1;
             number2 = (int) (Math.random() * 100) + 1;
-            // выбираем индекс из массива операций
-            var randomOperation = (int) (Math.random() * operations.length);
-            // определяем по индексу операцию
-            var stringOperator = operations[randomOperation];
             question =
-                    "Question: "
-                            + String.valueOf(number1)
-                            + " "
-                            + stringOperator
-                            + " "
-                            + String.valueOf(number2);
-            switch (stringOperator) {
-                case "+" -> answer = String.valueOf(number1 + number2);
-                case "-" -> answer = String.valueOf(number1 - number2);
-                case "*" -> answer = String.valueOf(number1 * number2);
-            }
+                    String.valueOf(number1) + " " + stringOperator + " " + String.valueOf(number2);
+            answer = calculation(number1, number2, stringOperator);
             // заполнение массива элементами вида [вопрос, правильный ответ]
             rounds[i][0] = question;
             rounds[i][1] = answer;
         }
         return rounds;
+    }
+
+    public static String calculation(int number1, int number2, String stringOperator) {
+        var answer = "";
+        switch (stringOperator) {
+            case "+" -> answer = String.valueOf(number1 + number2);
+            case "-" -> answer = String.valueOf(number1 - number2);
+            case "*" -> answer = String.valueOf(number1 * number2);
+        }
+        return String.valueOf(answer);
     }
 }
