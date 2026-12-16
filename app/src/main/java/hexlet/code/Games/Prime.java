@@ -25,25 +25,25 @@ public class Prime {
             question = String.valueOf(number);
             // заполнение массива элементами вида [вопрос, правильный ответ]
             rounds[i][0] = question;
-            rounds[i][1] = calculation(number);
+            rounds[i][1] = isPrime(number) ? "yes" : "no";
         }
         return rounds;
     }
 
-    public static String calculation(int number) {
-        var answer = "";
+    public static boolean isPrime(int number) {
+        boolean answer = false;
         if (number == 2) {
-            answer = "yes";
+            answer = true;
         } else if (number < 2) {
-            answer = "no";
+            answer = false;
         } else {
             for (var j = 2; j <= Math.sqrt(number); j++) {
                 if (number % j == 0) {
-                    answer = "no";
+                    answer = false;
                     // если нашли делитель - уходим
                     break;
                 } else {
-                    answer = "yes";
+                    answer = true;
                 }
             }
         }

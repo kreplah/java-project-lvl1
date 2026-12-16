@@ -45,6 +45,7 @@ public class Calc {
             case "+" -> answer = String.valueOf(number1 + number2);
             case "-" -> answer = String.valueOf(number1 - number2);
             case "*" -> answer = String.valueOf(number1 * number2);
+            default -> throw new RuntimeException("Unknown user operation");
         }
         return String.valueOf(answer);
     }
