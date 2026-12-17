@@ -12,15 +12,13 @@ public class Prime {
     public static String[][] generateRoundData() {
         // рандомное число
         var number = 0;
-        // количество раундов
-        var count = 3;
         // один раунд сстоит из пары вопрос-ответ
         var round = 2;
         String answer = "";
         String question = "";
-        String[][] rounds = new String[count][round];
+        String[][] rounds = new String[Engine.ROUNDS][round];
 
-        for (var i = 0; i < count; i++) {
+        for (var i = 0; i < Engine.ROUNDS; i++) {
             number = (int) (Math.random() * 100) + 1;
             question = String.valueOf(number);
             // заполнение массива элементами вида [вопрос, правильный ответ]

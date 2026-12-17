@@ -20,12 +20,10 @@ public class Progression {
     }
 
     public static String[][] generateRoundData() {
-        // количество раундов
-        var count = 3;
         // один раунд сстоит из пары вопрос-ответ
         var round = 2;
-        String[][] rounds = new String[count][round];
-        for (var i = 0; i < count; i++) {
+        String[][] rounds = new String[Engine.ROUNDS][round];
+        for (var i = 0; i < Engine.ROUNDS; i++) {
             var minCountNumber = 5;
             // случайное количество чисел в последовательности, от 5 до 10 включительно
             var length = (int) (Math.random() * 6) + minCountNumber;

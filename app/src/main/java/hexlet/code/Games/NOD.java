@@ -13,37 +13,35 @@ public class NOD {
         // рандомное число
         var number1 = 0;
         var number2 = 0;
-        // количество раундов
-        var count = 3;
         // один раунд сстоит из пары вопрос-ответ
         var round = 2;
         String answer = "";
         String question = "";
-        String[][] rounds = new String[count][round];
+        String[][] rounds = new String[Engine.ROUNDS][round];
 
-        for (var i = 0; i < count; i++) {
+        for (var i = 0; i < Engine.ROUNDS; i++) {
             number1 = (int) (Math.random() * 100) + 1;
             number2 = (int) (Math.random() * 100) + 1;
             question = String.valueOf(number1) + " " + String.valueOf(number2);
             // нахождение НОД
 
             rounds[i][0] = question;
-            rounds[i][1] = calculation(number1, number2);
+            rounds[i][1] = String.valueOf(calculation(number1, number2));
         }
         return rounds;
     }
 
-    public static String calculation(int number1, int number2) {
-        var answer = "";
+    public static int calculation(int number1, int number2) {
+        var answer = 0;
         if (number1 != 0 && number2 != 0) {
             while (number2 != 0) {
                 var result = number1 % number2;
                 number1 = number2;
                 number2 = result;
             }
-            answer = String.valueOf(number1);
+            answer = number1;
         } else if (number1 == 0) {
-            answer = String.valueOf(number2);
+            answer = number2;
         }
         return answer;
     }

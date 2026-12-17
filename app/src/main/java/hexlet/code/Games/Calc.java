@@ -13,20 +13,18 @@ public class Calc {
         // рандомное число
         var number1 = 0;
         var number2 = 0;
-        // количество раундов
-        var count = 3;
         // один раунд сстоит из пары вопрос-ответ
         var round = 2;
         String answer = "";
         String question = "";
-        String[][] rounds = new String[count][round];
+        String[][] rounds = new String[Engine.ROUNDS][round];
         String[] operations = {"+", "-", "*"};
         // выбираем индекс из массива операций
         var randomOperation = (int) (Math.random() * operations.length);
         // определяем по индексу операцию
         var stringOperator = operations[randomOperation];
 
-        for (var i = 0; i < count; i++) {
+        for (var i = 0; i < Engine.ROUNDS; i++) {
             number1 = (int) (Math.random() * 100) + 1;
             number2 = (int) (Math.random() * 100) + 1;
             question =
@@ -45,7 +43,7 @@ public class Calc {
             case "+" -> answer = String.valueOf(number1 + number2);
             case "-" -> answer = String.valueOf(number1 - number2);
             case "*" -> answer = String.valueOf(number1 * number2);
-            default -> throw new RuntimeException("Unknown user operation");
+            default -> throw new RuntimeException("Unknown operator " + stringOperator);
         }
         return String.valueOf(answer);
     }
